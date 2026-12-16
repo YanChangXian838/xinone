@@ -1,0 +1,10 @@
+import unreal
+
+male = unreal.load_object(None, '/Game/UI/WBP_SelectChar.WBP_SelectChar:WidgetTree.Image_5')
+female = unreal.load_object(None, '/Game/UI/WBP_SelectChar.WBP_SelectChar:WidgetTree.PreviewFemale')
+male.set_editor_property('visibility', unreal.SlateVisibility.COLLAPSED)
+female.set_editor_property('visibility', unreal.SlateVisibility.COLLAPSED)
+wbp = unreal.load_asset('/Game/UI/WBP_SelectChar')
+unreal.BlueprintEditorLibrary.compile_blueprint(wbp)
+unreal.EditorAssetLibrary.save_loaded_asset(wbp, False)
+unreal.log('DSH| both collapsed')
